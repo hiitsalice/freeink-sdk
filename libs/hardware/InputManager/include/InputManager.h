@@ -78,8 +78,7 @@ class InputManager {
 
   static const char* getButtonName(uint8_t buttonIndex);
 
-  // --- Capacitive touch (inert unless BoardConfig::ACTIVE.touch is configured)
-  // ---
+  // --- Capacitive touch (inert unless BoardConfig::ACTIVE.touch is set) ---
   struct TouchPoint {
     bool valid;
     uint16_t x;
