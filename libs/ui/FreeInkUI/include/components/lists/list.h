@@ -307,7 +307,7 @@ inline void drawListScrollIndicator(DrawTarget &target, const Rect rect,
   const bool left = side == 1;
   const Rect track{left ? static_cast<int16_t>(rect.x + inset)
                         : static_cast<int16_t>(rect.right() - width - inset),
-                   static_cast<int16_t>(rect.y + 0), width, static_cast<int16_t>(rect.height - 15)};
+                   rect.y, width, static_cast<int16_t>(rect.height - 15)};
   target.fill(track, Paint::dither(Color::LightGray));
   int16_t thumbH = static_cast<int16_t>(
       (static_cast<int32_t>(rect.height) * visible) / count);
@@ -690,14 +690,13 @@ void list(Frame<MaxInteractions> &frame, Rect rect, const ListProps &props) {
             prefixLen < static_cast<int16_t>(sizeof(prefix))) {
           memcpy(prefix, item.value, static_cast<size_t>(prefixLen));
         }
-        const char* bars = signalBars;
         const int16_t prefixW =
             frame.target()
                 .measureText(valueStyle.font, prefix, valueStyle)
                 .width;
         const int16_t barsW =
             frame.target()
-                .measureText(valueStyle.font, bars, valueStyle)
+                .measureText(valueStyle.font, signalBars, valueStyle)
                 .width;
 
         if (prefixLen > 0) {
@@ -710,7 +709,7 @@ void list(Frame<MaxInteractions> &frame, Rect rect, const ListProps &props) {
             Rect{static_cast<int16_t>(valueRect.right() - barsW + 1),
                  static_cast<int16_t>(valueRect.y + props.valueSignalYOffset),
                  barsW, static_cast<int16_t>(valueRect.height - 3)},
-            bars, valueStyle);
+            signalBars, valueStyle);
       } else {
         frame.target().text(valueRect, item.value, valueStyle);
       }
@@ -759,7 +758,7 @@ void list(Frame<MaxInteractions> &frame, Rect rect, const ListProps &props) {
     } else {
       if (props.centerSingleLine)
         labelStyle.align = TextAlign::Center;
-            bool justified = false;
+      bool justified = false;
       const int16_t labelY = static_cast<int16_t>(band.y + 3 + props.labelYOffset);
       if (item.label && !item.labelBoldTail && (item.justify || item.boldMask)) {
         const char *words[64];
