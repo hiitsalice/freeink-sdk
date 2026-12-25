@@ -188,8 +188,6 @@ void optionDialog(Frame<MaxInteractions>& frame, Rect rect, const OptionDialogPr
         static_cast<int16_t>(content.bottom() - buttonsH -
                              (buttonsH ? props.gap : 0) - cursorY);
 
-    // Keep the message's reserved layout area unchanged, but move only the
-    // actual text drawing rectangle.
     Rect messageRect{content.x, cursorY, content.width, messageHeight};
 
     // Apply the visual offset only to the actual message rectangle.
